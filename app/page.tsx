@@ -22,34 +22,33 @@ export default function NexonStudio() {
     // Magnetic button interactive physics
     const btn = document.querySelector(".magnetic");
     if (btn) {
-      const move = (e: any) => {
-        const rect = btn.getBoundingClientRect();
+      const element = btn as HTMLElement;
+      const move = (e: MouseEvent) => {
+        const rect = element.getBoundingClientRect();
         const x = e.clientX - rect.left - rect.width / 2;
         const y = e.clientY - rect.top - rect.height / 2;
-        (btn as HTMLElement).style.transform = `translate(${x * 0.2}px, ${
-          y * 0.2
-        }px)`;
+        element.style.transform = `translate(${x * 0.2}px, ${y * 0.2}px)`;
       };
       const reset = () => {
-        (btn as HTMLElement).style.transform = "translate(0,0)";
+        element.style.transform = "translate(0,0)";
       };
-      btn.addEventListener("mousemove", move);
-      btn.addEventListener("mouseleave", reset);
+      element.addEventListener("mousemove", move as EventListener);
+      element.addEventListener("mouseleave", reset as EventListener);
     }
 
     // Dynamic background mouse tracking movement
     const bg = document.querySelector(".bg-effect");
-    const moveBg = (e: any) => {
+    const moveBg = (e: MouseEvent) => {
       if (bg) {
         (bg as HTMLElement).style.backgroundPosition = `${e.clientX / 25}px ${
           e.clientY / 25
         }px`;
       }
     };
-    window.addEventListener("mousemove", moveBg);
+    window.addEventListener("mousemove", moveBg as EventListener);
 
     return () => {
-      window.removeEventListener("mousemove", moveBg);
+      window.removeEventListener("mousemove", moveBg as EventListener);
     };
   }, []);
 
